@@ -3,10 +3,10 @@ variable "region" {
   description = "The AWS region to create resources in."
 }
 
-variable "vpc"{
+variable "vpc" {
   type = list(object({
-    cidr_block = string
-    enabqle_dns_support = bool
+    cidr_block           = string
+    enabqle_dns_support  = bool
     enable_dns_hostnames = bool
   }))
   description = "A list of VPCs to create."

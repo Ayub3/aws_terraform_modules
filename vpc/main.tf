@@ -68,7 +68,7 @@ resource "aws_route_table_association" "private" {
 }
 
 resource "aws_vpc_endpoint" "s3" {
-  count = var.create_endpoints ? 1 : 0
+  count        = var.create_endpoints ? 1 : 0
   vpc_id       = aws_vpc.vpc.id
   service_name = "com.amazonaws.${var.region}.s3"
   route_table_ids = [
@@ -78,7 +78,7 @@ resource "aws_vpc_endpoint" "s3" {
 }
 
 resource "aws_vpc_endpoint" "dynamodb" {
-  count = var.create_endpoints ? 1 : 0
+  count        = var.create_endpoints ? 1 : 0
   vpc_id       = aws_vpc.vpc.id
   service_name = "com.amazonaws.${var.region}.dynamodb"
   route_table_ids = [
@@ -88,11 +88,11 @@ resource "aws_vpc_endpoint" "dynamodb" {
 }
 
 resource "aws_vpc_endpoint" "interface" {
-  for_each = local.for_each
-  vpc_id   = aws_vpc.vpc.id
-  service_name = each.value
-  vpc_endpoint_type = "Interface"
+  for_each            = local.for_each
+  vpc_id              = aws_vpc.vpc.id
+  service_name        = each.value
+  vpc_endpoint_type   = "Interface"
   private_dns_enabled = true
-  security_group_ids = [aws_security_group.vpc_endpoint_sg.id]
-  subnet_ids = aws_subnet.private[*].id
+  security_group_ids  = [aws_security_group.vpc_endpoint_sg.id]
+  subnet_ids          = aws_subnet.private[*].id
 }
