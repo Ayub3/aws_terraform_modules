@@ -49,7 +49,7 @@ resource "aws_s3_bucket_public_access_block" "public_access_block" {
 }
 
 resource "aws_s3_bucket_lifecycle_configuration" "lifecycle" {
-  count = var.s3_bucket_lifecycle_enabled ? 1 : 0
+  count  = var.s3_bucket_lifecycle_enabled ? 1 : 0
   bucket = aws_s3_bucket.bucket.id
 
   rule {
@@ -67,7 +67,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "lifecycle" {
 }
 
 resource "aws_s3_bucket_logging" "logging" {
-  count = var.s3_bucket_logging_enabled ? 1 : 0
+  count  = var.s3_bucket_logging_enabled ? 1 : 0
   bucket = aws_s3_bucket.bucket.id
 
   target_bucket = var.s3_bucket_logging_target_bucket
@@ -75,7 +75,7 @@ resource "aws_s3_bucket_logging" "logging" {
 }
 
 resource "aws_s3_bucket_website_configuration" "website" {
-  count = var.s3_bucket_website_enabled ? 1 : 0
+  count  = var.s3_bucket_website_enabled ? 1 : 0
   bucket = aws_s3_bucket.bucket.id
 
   index_document {
